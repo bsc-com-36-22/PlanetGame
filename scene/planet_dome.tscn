@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c5vaj2s8q1x4k"]
+
+[ext_resource type="PackedScene" path="res://Assignment Resources/Assignment Resources/Environment/Environment/Environment/GLTF/GeodesicDome.gltf" id="1_model"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dome"]
+radius = 8.0
+
+[node name="PlanetDome" type="StaticBody3D" groups=["obstacle"]]
+collision_layer = 1
+collision_mask = 7
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+shape = SubResource("SphereShape3D_dome")

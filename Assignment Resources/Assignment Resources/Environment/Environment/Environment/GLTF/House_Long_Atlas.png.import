@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4e36gkcfw7id"
 path.s3tc="res://.godot/imported/House_Long_Atlas.png-3ae7d8d1b8a8445a824b9f4731519bec.s3tc.ctex"
+path.etc2="res://.godot/imported/House_Long_Atlas.png-3ae7d8d1b8a8445a824b9f4731519bec.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assignment Resources/Assignment Resources/Environment/Environment/Environment/GLTF/House_Long_Atlas.png"
-dest_files=["res://.godot/imported/House_Long_Atlas.png-3ae7d8d1b8a8445a824b9f4731519bec.s3tc.ctex"]
+dest_files=["res://.godot/imported/House_Long_Atlas.png-3ae7d8d1b8a8445a824b9f4731519bec.s3tc.ctex", "res://.godot/imported/House_Long_Atlas.png-3ae7d8d1b8a8445a824b9f4731519bec.etc2.ctex"]
 
 [params]
 

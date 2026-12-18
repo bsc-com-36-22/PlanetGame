@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c88ummmbybuy3"
 path.s3tc="res://.godot/imported/Rock_1_Atlas.png-78c35a9becd9970a5a6259de45f5ab5c.s3tc.ctex"
+path.etc2="res://.godot/imported/Rock_1_Atlas.png-78c35a9becd9970a5a6259de45f5ab5c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assignment Resources/Assignment Resources/Environment/Environment/Environment/GLTF/Rock_1_Atlas.png"
-dest_files=["res://.godot/imported/Rock_1_Atlas.png-78c35a9becd9970a5a6259de45f5ab5c.s3tc.ctex"]
+dest_files=["res://.godot/imported/Rock_1_Atlas.png-78c35a9becd9970a5a6259de45f5ab5c.s3tc.ctex", "res://.godot/imported/Rock_1_Atlas.png-78c35a9becd9970a5a6259de45f5ab5c.etc2.ctex"]
 
 [params]
 

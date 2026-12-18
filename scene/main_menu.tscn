@@ -1,0 +1,553 @@
+[gd_scene format=3 uid="uid://b00p4gsq23u11"]
+
+[ext_resource type="Script" uid="uid://bb758k051y3gq" path="res://scripts/main_menu.gd" id="1_menu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.04, 0.06, 0.1, 1)
+
+[sub_resource type="Environment" id="Environment_hangar"]
+background_mode = 1
+background_color = Color(0.06, 0.08, 0.12, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.4, 0.45, 0.55, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_specs"]
+bg_color = Color(0.05, 0.08, 0.16, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18, 0.65, 0.9, 0.7)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_space_card"]
+bg_color = Color(0.06, 0.11, 0.22, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2, 0.75, 1, 0.85)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0, 0.45, 0.8, 0.25)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_planet_card"]
+bg_color = Color(0.16, 0.1, 0.08, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.65, 0.25, 0.85)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.7, 0.35, 0.1, 0.25)
+shadow_size = 12
+
+[node name="MainMenu" type="Control" unique_id=841795263]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Background" type="Panel" parent="." unique_id=263910606]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
+
+[node name="HomePanel" type="Control" parent="." unique_id=1379510638]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleBox" type="VBoxContainer" parent="HomePanel" unique_id=2082884141]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 120.0
+offset_right = 400.0
+offset_bottom = 260.0
+grow_horizontal = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="Title" type="Label" parent="HomePanel/TitleBox" unique_id=2121767529]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 54
+text = "EVERSPACE: 3D FRONTIER"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="HomePanel/TitleBox" unique_id=143482739]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 0.85)
+theme_override_font_sizes/font_size = 22
+text = "PLANET GAME"
+horizontal_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="HomePanel" unique_id=1106773066]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -20.0
+offset_right = 200.0
+offset_bottom = 340.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="StartButton" type="Button" parent="HomePanel/VBox" unique_id=2049782333]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "START MISSION"
+
+[node name="ShipSelectButton" type="Button" parent="HomePanel/VBox" unique_id=662927543]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "HANGAR / SHIPS"
+
+[node name="LevelButton" type="Button" parent="HomePanel/VBox" unique_id=1235322953]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "SELECT LEVEL"
+
+[node name="QuitButton" type="Button" parent="HomePanel/VBox" unique_id=1812221948]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "QUIT"
+
+[node name="HangarPanel" type="Control" parent="." unique_id=1690731987]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="Label" parent="HangarPanel" unique_id=691578258]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 40.0
+offset_right = 300.0
+offset_bottom = 90.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.2, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 36
+text = "HANGAR - SELECT COMBAT VESSEL"
+horizontal_alignment = 1
+
+[node name="HangarBackButton" type="Button" parent="HangarPanel" unique_id=1768908100]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 40.0
+offset_right = 200.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 18
+text = "< BACK"
+
+[node name="ViewportContainer" type="SubViewportContainer" parent="HangarPanel" unique_id=405171690]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -660.0
+offset_top = -320.0
+offset_right = 100.0
+offset_bottom = 340.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="HangarPanel/ViewportContainer" unique_id=1030945578]
+handle_input_locally = false
+size = Vector2i(760, 660)
+render_target_update_mode = 0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="HangarPanel/ViewportContainer/SubViewport" unique_id=1190072508]
+environment = SubResource("Environment_hangar")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="HangarPanel/ViewportContainer/SubViewport" unique_id=1603124784]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 5, 6, 8)
+light_color = Color(1, 0.95, 0.9, 1)
+light_energy = 1.5
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="HangarPanel/ViewportContainer/SubViewport" unique_id=1650458834]
+transform = Transform3D(-0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, -0.707107, -5, -2, -5)
+light_color = Color(0.3, 0.6, 1, 1)
+light_energy = 0.8
+
+[node name="Camera3D" type="Camera3D" parent="HangarPanel/ViewportContainer/SubViewport" unique_id=85124139]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 2, 7)
+
+[node name="PreviewPivot" type="Node3D" parent="HangarPanel/ViewportContainer/SubViewport" unique_id=168324080]
+
+[node name="Specs" type="Panel" parent="HangarPanel" unique_id=1207041060]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -780.0
+offset_top = -320.0
+offset_right = -80.0
+offset_bottom = 340.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_specs")
+
+[node name="VBox" type="VBoxContainer" parent="HangarPanel/Specs" unique_id=1666407753]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 35.0
+offset_right = -40.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="ShipName" type="Label" parent="HangarPanel/Specs/VBox" unique_id=1365707840]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "SPITFIRE MK.II"
+
+[node name="ShipClass" type="Label" parent="HangarPanel/Specs/VBox" unique_id=40322051]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "CLASS: BALANCED FIGHTER"
+
+[node name="ShipDesc" type="Label" parent="HangarPanel/Specs/VBox" unique_id=272043698]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Multi-role attack craft offering an optimal balance of velocity, shield resilience, and agility."
+autowrap_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="HangarPanel/Specs/VBox" unique_id=744604512]
+layout_mode = 2
+
+[node name="SpeedBox" type="HBoxContainer" parent="HangarPanel/Specs/VBox" unique_id=1286071436]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="HangarPanel/Specs/VBox/SpeedBox" unique_id=1467294483]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "MAX SPEED:"
+
+[node name="Bar" type="ProgressBar" parent="HangarPanel/Specs/VBox/SpeedBox" unique_id=1361752353]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+value = 56.0
+show_percentage = false
+
+[node name="Val" type="Label" parent="HangarPanel/Specs/VBox/SpeedBox" unique_id=547379027]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "28.0 m/s"
+horizontal_alignment = 2
+
+[node name="AccelBox" type="HBoxContainer" parent="HangarPanel/Specs/VBox" unique_id=1621520732]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="HangarPanel/Specs/VBox/AccelBox" unique_id=749031426]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "ACCELERATION:"
+
+[node name="Bar" type="ProgressBar" parent="HangarPanel/Specs/VBox/AccelBox" unique_id=334194578]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+value = 50.0
+show_percentage = false
+
+[node name="Val" type="Label" parent="HangarPanel/Specs/VBox/AccelBox" unique_id=1354864233]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "18.0 m/s²"
+horizontal_alignment = 2
+
+[node name="AgilityBox" type="HBoxContainer" parent="HangarPanel/Specs/VBox" unique_id=1015917779]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="HangarPanel/Specs/VBox/AgilityBox" unique_id=388264088]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "AGILITY:"
+
+[node name="Bar" type="ProgressBar" parent="HangarPanel/Specs/VBox/AgilityBox" unique_id=1786330777]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+value = 57.0
+show_percentage = false
+
+[node name="Val" type="Label" parent="HangarPanel/Specs/VBox/AgilityBox" unique_id=539448652]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "2.0 rad/s"
+horizontal_alignment = 2
+
+[node name="HealthBox" type="HBoxContainer" parent="HangarPanel/Specs/VBox" unique_id=1060451611]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Label" type="Label" parent="HangarPanel/Specs/VBox/HealthBox" unique_id=2108985630]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "HULL INTEGRITY:"
+
+[node name="Bar" type="ProgressBar" parent="HangarPanel/Specs/VBox/HealthBox" unique_id=32553686]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+value = 50.0
+show_percentage = false
+
+[node name="Val" type="Label" parent="HangarPanel/Specs/VBox/HealthBox" unique_id=907830089]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "100 HP"
+horizontal_alignment = 2
+
+[node name="Spacer" type="Control" parent="HangarPanel/Specs/VBox" unique_id=1480696165]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="SelectShipButton" type="Button" parent="HangarPanel/Specs/VBox" unique_id=967349099]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "SELECT THIS SHIP"
+
+[node name="ShipTabs" type="HBoxContainer" parent="HangarPanel" unique_id=1659534379]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -450.0
+offset_top = -120.0
+offset_right = 450.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="SpitfireBtn" type="Button" parent="HangarPanel/ShipTabs" unique_id=170325645]
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "SPITFIRE MK.II"
+
+[node name="StrikerBtn" type="Button" parent="HangarPanel/ShipTabs" unique_id=1547191545]
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "STRIKER INTERCEPTOR"
+
+[node name="ImperialBtn" type="Button" parent="HangarPanel/ShipTabs" unique_id=1659018736]
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "IMPERIAL VANGUARD"
+
+[node name="LevelSelectPanel" type="Control" parent="." unique_id=1931215119]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="Label" parent="LevelSelectPanel" unique_id=1258534318]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 50.0
+offset_right = 300.0
+offset_bottom = 100.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.2, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 36
+text = "SELECT MISSION SECTOR"
+horizontal_alignment = 1
+
+[node name="LevelBackButton" type="Button" parent="LevelSelectPanel" unique_id=1677851741]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 50.0
+offset_right = 200.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 18
+text = "< BACK"
+
+[node name="VBox" type="HBoxContainer" parent="LevelSelectPanel" unique_id=1797924939]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -620.0
+offset_top = -240.0
+offset_right = 620.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="SpaceLevelCard" type="Panel" parent="LevelSelectPanel/VBox" unique_id=908013838]
+custom_minimum_size = Vector2(560, 500)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_space_card")
+
+[node name="Content" type="VBoxContainer" parent="LevelSelectPanel/VBox/SpaceLevelCard" unique_id=548303222]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 35.0
+offset_top = 35.0
+offset_right = -35.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Title" type="Label" parent="LevelSelectPanel/VBox/SpaceLevelCard/Content" unique_id=89593168]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "LEVEL 1: DEEP SPACE SECTOR"
+horizontal_alignment = 1
+
+[node name="Sub" type="Label" parent="LevelSelectPanel/VBox/SpaceLevelCard/Content" unique_id=978321447]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 16
+text = "ASTEROID FIELD & ORBITAL PLATFORMS"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="LevelSelectPanel/VBox/SpaceLevelCard/Content" unique_id=196522525]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Infiltrate deep space asteroid field. Navigate massive rotating asteroids and orbital defense platforms. Eliminate 4 hostile interceptors and gunships, then fly to the Extraction Gate to warp out."
+autowrap_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="LevelSelectPanel/VBox/SpaceLevelCard/Content" unique_id=1503014577]
+layout_mode = 2
+
+[node name="LaunchButton" type="Button" parent="LevelSelectPanel/VBox/SpaceLevelCard/Content" unique_id=972264725]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "LAUNCH DEEP SPACE"
+
+[node name="PlanetLevelCard" type="Panel" parent="LevelSelectPanel/VBox" unique_id=1660327101]
+custom_minimum_size = Vector2(560, 500)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_planet_card")
+
+[node name="Content" type="VBoxContainer" parent="LevelSelectPanel/VBox/PlanetLevelCard" unique_id=614184047]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 35.0
+offset_top = 35.0
+offset_right = -35.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Title" type="Label" parent="LevelSelectPanel/VBox/PlanetLevelCard/Content" unique_id=1741996542]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7, 0.2, 1)
+theme_override_font_sizes/font_size = 26
+text = "LEVEL 2: PLANETARY OUTPOST"
+horizontal_alignment = 1
+
+[node name="Sub" type="Label" parent="LevelSelectPanel/VBox/PlanetLevelCard/Content" unique_id=1558067711]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 16
+text = "VOLCANIC TERRAIN & SURFACE BASE"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="LevelSelectPanel/VBox/PlanetLevelCard/Content" unique_id=1095513635]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Deploy into low planetary orbit over an alien surface colony. Weave between mountain spires, lava flora, and geodesic research domes. Destroy 4 defending gunships to power the extraction beacon."
+autowrap_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="LevelSelectPanel/VBox/PlanetLevelCard/Content" unique_id=457224658]
+layout_mode = 2
+
+[node name="LaunchButton" type="Button" parent="LevelSelectPanel/VBox/PlanetLevelCard/Content" unique_id=317887523]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "LAUNCH PLANET SURFACE"

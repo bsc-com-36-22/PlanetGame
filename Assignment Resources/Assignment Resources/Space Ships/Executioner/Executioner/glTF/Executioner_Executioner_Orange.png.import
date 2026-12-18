@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3wdq1rdon70y"
 path.s3tc="res://.godot/imported/Executioner_Executioner_Orange.png-ae749078696085f60ba0db78bf2f8638.s3tc.ctex"
+path.etc2="res://.godot/imported/Executioner_Executioner_Orange.png-ae749078696085f60ba0db78bf2f8638.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assignment Resources/Assignment Resources/Space Ships/Executioner/Executioner/glTF/Executioner_Executioner_Orange.png"
-dest_files=["res://.godot/imported/Executioner_Executioner_Orange.png-ae749078696085f60ba0db78bf2f8638.s3tc.ctex"]
+dest_files=["res://.godot/imported/Executioner_Executioner_Orange.png-ae749078696085f60ba0db78bf2f8638.s3tc.ctex", "res://.godot/imported/Executioner_Executioner_Orange.png-ae749078696085f60ba0db78bf2f8638.etc2.ctex"]
 
 [params]
 

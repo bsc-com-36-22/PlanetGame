@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqvr7djhjl7be"
 path.s3tc="res://.godot/imported/Tree_Blob_1_Atlas.png-873c2938e41ba33193126fd5a6e3fdfa.s3tc.ctex"
+path.etc2="res://.godot/imported/Tree_Blob_1_Atlas.png-873c2938e41ba33193126fd5a6e3fdfa.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assignment Resources/Assignment Resources/Environment/Environment/Environment/GLTF/Tree_Blob_1_Atlas.png"
-dest_files=["res://.godot/imported/Tree_Blob_1_Atlas.png-873c2938e41ba33193126fd5a6e3fdfa.s3tc.ctex"]
+dest_files=["res://.godot/imported/Tree_Blob_1_Atlas.png-873c2938e41ba33193126fd5a6e3fdfa.s3tc.ctex", "res://.godot/imported/Tree_Blob_1_Atlas.png-873c2938e41ba33193126fd5a6e3fdfa.etc2.ctex"]
 
 [params]
 

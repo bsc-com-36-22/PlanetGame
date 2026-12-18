@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cm7j0ugliec38"
 path.s3tc="res://.godot/imported/Bob_Bob_Orange.png-da8d2e54c8af213d51bf34dc785ecf26.s3tc.ctex"
+path.etc2="res://.godot/imported/Bob_Bob_Orange.png-da8d2e54c8af213d51bf34dc785ecf26.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assignment Resources/Assignment Resources/Space Ships/Bob/Bob/glTF/Bob_Bob_Orange.png"
-dest_files=["res://.godot/imported/Bob_Bob_Orange.png-da8d2e54c8af213d51bf34dc785ecf26.s3tc.ctex"]
+dest_files=["res://.godot/imported/Bob_Bob_Orange.png-da8d2e54c8af213d51bf34dc785ecf26.s3tc.ctex", "res://.godot/imported/Bob_Bob_Orange.png-da8d2e54c8af213d51bf34dc785ecf26.etc2.ctex"]
 
 [params]
 

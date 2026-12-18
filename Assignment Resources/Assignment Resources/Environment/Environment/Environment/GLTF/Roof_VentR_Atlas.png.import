@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://doo0ly0neosxh"
 path.s3tc="res://.godot/imported/Roof_VentR_Atlas.png-263d25a55a3dcec647a21cca75e8dba4.s3tc.ctex"
+path.etc2="res://.godot/imported/Roof_VentR_Atlas.png-263d25a55a3dcec647a21cca75e8dba4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assignment Resources/Assignment Resources/Environment/Environment/Environment/GLTF/Roof_VentR_Atlas.png"
-dest_files=["res://.godot/imported/Roof_VentR_Atlas.png-263d25a55a3dcec647a21cca75e8dba4.s3tc.ctex"]
+dest_files=["res://.godot/imported/Roof_VentR_Atlas.png-263d25a55a3dcec647a21cca75e8dba4.s3tc.ctex", "res://.godot/imported/Roof_VentR_Atlas.png-263d25a55a3dcec647a21cca75e8dba4.etc2.ctex"]
 
 [params]
 

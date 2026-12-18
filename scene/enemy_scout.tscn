@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://b7v2vj70l82aa"]
+
+[ext_resource type="Script" uid="uid://c7iia8mel1x0x" path="res://scripts/enemy_base.gd" id="1_enemy"]
+[ext_resource type="PackedScene" uid="uid://cveaq108b3fa8" path="res://Assignment Resources/Assignment Resources/Space Ships/Striker/Striker/glTF/Striker.gltf" id="2_model"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_scout"]
+radius = 2.2
+
+[node name="EnemyScout" type="CharacterBody3D" unique_id=2082537116 groups=["enemy"]]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_enemy")
+enemy_name = "Scout Interceptor"
+max_health = 45
+max_speed = 30.0
+turn_rate = 2.8
+laser_damage = 10
+fire_rate = 0.7
+chase_range = 220.0
+attack_range = 85.0
+lose_range = 350.0
+marker_color = Color(1, 0.8, 0.2, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2067173398]
+shape = SubResource("SphereShape3D_scout")
+
+[node name="Model" parent="." unique_id=1057616585 instance=ExtResource("2_model")]
+transform = Transform3D(-0.18, 0, -1.57361e-08, 0, 0.18, 0, 1.57361e-08, 0, -0.18, 0, 0, 0)
+
+[node name="LaserSpawnLeft" type="Marker3D" parent="." unique_id=1329027016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, -1.5)
+
+[node name="LaserSpawnRight" type="Marker3D" parent="." unique_id=1777949451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, -1.5)
+
+[node name="RayCenter" type="RayCast3D" parent="." unique_id=237859436]
+target_position = Vector3(0, 0, -25)
+
+[node name="RayLeft" type="RayCast3D" parent="." unique_id=150670650]
+target_position = Vector3(-12, 0, -20)
+
+[node name="RayRight" type="RayCast3D" parent="." unique_id=684556627]
+target_position = Vector3(12, 0, -20)
+
+[node name="RayUp" type="RayCast3D" parent="." unique_id=270837267]
+target_position = Vector3(0, 12, -20)
+
+[node name="RayDown" type="RayCast3D" parent="." unique_id=493875986]
+target_position = Vector3(0, -12, -20)

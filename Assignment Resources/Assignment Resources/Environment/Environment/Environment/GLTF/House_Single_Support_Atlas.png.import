@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ca2xdytxfh0rf"
 path.s3tc="res://.godot/imported/House_Single_Support_Atlas.png-51182f2a8cb6bc76272997549b579bc0.s3tc.ctex"
+path.etc2="res://.godot/imported/House_Single_Support_Atlas.png-51182f2a8cb6bc76272997549b579bc0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assignment Resources/Assignment Resources/Environment/Environment/Environment/GLTF/House_Single_Support_Atlas.png"
-dest_files=["res://.godot/imported/House_Single_Support_Atlas.png-51182f2a8cb6bc76272997549b579bc0.s3tc.ctex"]
+dest_files=["res://.godot/imported/House_Single_Support_Atlas.png-51182f2a8cb6bc76272997549b579bc0.s3tc.ctex", "res://.godot/imported/House_Single_Support_Atlas.png-51182f2a8cb6bc76272997549b579bc0.etc2.ctex"]
 
 [params]
 

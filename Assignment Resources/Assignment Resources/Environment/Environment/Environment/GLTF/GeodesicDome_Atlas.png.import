@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcpi0oeyqv5jy"
 path.s3tc="res://.godot/imported/GeodesicDome_Atlas.png-5d5b4b196e47a636f9ee2e18ab0f028a.s3tc.ctex"
+path.etc2="res://.godot/imported/GeodesicDome_Atlas.png-5d5b4b196e47a636f9ee2e18ab0f028a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assignment Resources/Assignment Resources/Environment/Environment/Environment/GLTF/GeodesicDome_Atlas.png"
-dest_files=["res://.godot/imported/GeodesicDome_Atlas.png-5d5b4b196e47a636f9ee2e18ab0f028a.s3tc.ctex"]
+dest_files=["res://.godot/imported/GeodesicDome_Atlas.png-5d5b4b196e47a636f9ee2e18ab0f028a.s3tc.ctex", "res://.godot/imported/GeodesicDome_Atlas.png-5d5b4b196e47a636f9ee2e18ab0f028a.etc2.ctex"]
 
 [params]
 

@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://df8x7kmspq11n"]
+
+[ext_resource type="Script" uid="uid://b2xqmmifhxd40" path="res://scripts/one_shot_effect.gd" id="1_effect"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fire"]
+shading_mode = 0
+albedo_color = Color(1, 0.45, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fire"]
+material = SubResource("StandardMaterial3D_fire")
+size = Vector3(0.3, 0.3, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_debris"]
+shading_mode = 0
+albedo_color = Color(0.9, 0.8, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_debris"]
+material = SubResource("StandardMaterial3D_debris")
+size = Vector3(0.15, 0.15, 0.15)
+
+[node name="ExplosionEffect" type="Node3D" unique_id=1344842460]
+script = ExtResource("1_effect")
+lifetime = 1.2
+
+[node name="Fireball" type="CPUParticles3D" parent="." unique_id=1120031216]
+emitting = false
+amount = 32
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.9
+mesh = SubResource("BoxMesh_fire")
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 24.0
+linear_accel_min = -15.0
+linear_accel_max = -8.0
+scale_amount_max = 3.0
+
+[node name="Sparks" type="CPUParticles3D" parent="." unique_id=1280051094]
+emitting = false
+amount = 24
+one_shot = true
+explosiveness = 0.95
+mesh = SubResource("BoxMesh_debris")
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 18.0
+initial_velocity_max = 35.0
+scale_amount_min = 0.5
+scale_amount_max = 1.5
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=861702580]
+light_color = Color(1, 0.6, 0.2, 1)
+light_energy = 8.0
+omni_range = 18.0

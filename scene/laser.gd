@@ -4,7 +4,7 @@ extends Node3D
 @export var speed: float = 80.0
 
 func _ready() -> void:
-	# Inspired by the KidsCanCode 3D shooting tutorial.
+
 	await get_tree().create_timer(3.0).timeout
 	queue_free()
 

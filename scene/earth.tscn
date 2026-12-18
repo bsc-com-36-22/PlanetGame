@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c83p6m2w1o9la"]
+
+[ext_resource type="Script" path="res://scripts/earth.gd" id="1_earth"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_surface"]
+albedo_color = Color(0.12, 0.42, 0.85, 1)
+roughness = 0.35
+rim_enabled = true
+rim = 0.95
+rim_tint = 0.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_globe"]
+material = SubResource("StandardMaterial3D_surface")
+radius = 38.0
+height = 76.0
+radial_segments = 48
+rings = 24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_clouds"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.4)
+rim_enabled = true
+rim = 0.8
+rim_tint = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_clouds"]
+material = SubResource("StandardMaterial3D_clouds")
+radius = 38.6
+height = 77.2
+radial_segments = 48
+rings = 24
+
+[node name="Earth" type="Node3D"]
+script = ExtResource("1_earth")
+
+[node name="Surface" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_globe")
+
+[node name="CloudLayer" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_clouds")
+
+[node name="AtmosphereLight" type="OmniLight3D" parent="."]
+light_color = Color(0.3, 0.75, 1, 1)
+light_energy = 4.0
+omni_range = 90.0

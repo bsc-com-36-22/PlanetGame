@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bke1vr0w2d0qr"
 path.s3tc="res://.godot/imported/Grass_3_Atlas.png-3a4b5b14cc989558043668047f6b74de.s3tc.ctex"
+path.etc2="res://.godot/imported/Grass_3_Atlas.png-3a4b5b14cc989558043668047f6b74de.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assignment Resources/Assignment Resources/Environment/Environment/Environment/GLTF/Grass_3_Atlas.png"
-dest_files=["res://.godot/imported/Grass_3_Atlas.png-3a4b5b14cc989558043668047f6b74de.s3tc.ctex"]
+dest_files=["res://.godot/imported/Grass_3_Atlas.png-3a4b5b14cc989558043668047f6b74de.s3tc.ctex", "res://.godot/imported/Grass_3_Atlas.png-3a4b5b14cc989558043668047f6b74de.etc2.ctex"]
 
 [params]
 

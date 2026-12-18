@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://c7m5y71p8t1ww"]
+
+[ext_resource type="Script" path="res://scripts/enemy_base.gd" id="1_enemy"]
+[ext_resource type="PackedScene" path="res://Assignment Resources/Assignment Resources/Space Ships/Executioner/Executioner/glTF/Executioner.gltf" id="2_model"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_heavy"]
+radius = 3.2
+
+[node name="EnemyHeavy" type="CharacterBody3D" groups=["enemy"]]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_enemy")
+enemy_name = "Heavy Gunship"
+max_health = 90
+max_speed = 22.0
+acceleration = 14.0
+turn_rate = 1.8
+laser_damage = 18
+fire_rate = 1.1
+chase_range = 250.0
+attack_range = 105.0
+lose_range = 400.0
+marker_color = Color(1, 0.2, 0.1, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_heavy")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+transform = Transform3D(-0.24, 0, -2.09815e-08, 0, 0.24, 0, 2.09815e-08, 0, -0.24, 0, 0, 0)
+
+[node name="LaserSpawnLeft" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -2.2)
+
+[node name="LaserSpawnRight" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, -2.2)
+
+[node name="RayCenter" type="RayCast3D" parent="."]
+target_position = Vector3(0, 0, -35)
+collision_mask = 1
+
+[node name="RayLeft" type="RayCast3D" parent="."]
+target_position = Vector3(-18, 0, -28)
+collision_mask = 1
+
+[node name="RayRight" type="RayCast3D" parent="."]
+target_position = Vector3(18, 0, -28)
+collision_mask = 1
+
+[node name="RayUp" type="RayCast3D" parent="."]
+target_position = Vector3(0, 18, -28)
+collision_mask = 1
+
+[node name="RayDown" type="RayCast3D" parent="."]
+target_position = Vector3(0, -18, -28)
+collision_mask = 1

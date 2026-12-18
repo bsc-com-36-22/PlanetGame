@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dxn7i4mloe0gu"
 path.s3tc="res://.godot/imported/MetalSupport_Atlas.png-d1fb4213f852f2efca87aed6bd037647.s3tc.ctex"
+path.etc2="res://.godot/imported/MetalSupport_Atlas.png-d1fb4213f852f2efca87aed6bd037647.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assignment Resources/Assignment Resources/Environment/Environment/Environment/GLTF/MetalSupport_Atlas.png"
-dest_files=["res://.godot/imported/MetalSupport_Atlas.png-d1fb4213f852f2efca87aed6bd037647.s3tc.ctex"]
+dest_files=["res://.godot/imported/MetalSupport_Atlas.png-d1fb4213f852f2efca87aed6bd037647.s3tc.ctex", "res://.godot/imported/MetalSupport_Atlas.png-d1fb4213f852f2efca87aed6bd037647.etc2.ctex"]
 
 [params]
 

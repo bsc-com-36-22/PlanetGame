@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://8rc5i6ux6gqq"
 path.s3tc="res://.godot/imported/Roof_Antenna_Atlas.png-61d215de95ee4dc43151d4899202646d.s3tc.ctex"
+path.etc2="res://.godot/imported/Roof_Antenna_Atlas.png-61d215de95ee4dc43151d4899202646d.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assignment Resources/Assignment Resources/Environment/Environment/Environment/GLTF/Roof_Antenna_Atlas.png"
-dest_files=["res://.godot/imported/Roof_Antenna_Atlas.png-61d215de95ee4dc43151d4899202646d.s3tc.ctex"]
+dest_files=["res://.godot/imported/Roof_Antenna_Atlas.png-61d215de95ee4dc43151d4899202646d.s3tc.ctex", "res://.godot/imported/Roof_Antenna_Atlas.png-61d215de95ee4dc43151d4899202646d.etc2.ctex"]
 
 [params]
 

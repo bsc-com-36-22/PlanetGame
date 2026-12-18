@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dot24iw8x8fkn"
 path.s3tc="res://.godot/imported/Planet_6_Atlas.png-3cb90996bfe012e5b53fbf14b02409a8.s3tc.ctex"
+path.etc2="res://.godot/imported/Planet_6_Atlas.png-3cb90996bfe012e5b53fbf14b02409a8.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assignment Resources/Assignment Resources/Environment/Environment/Environment/GLTF/Planet_6_Atlas.png"
-dest_files=["res://.godot/imported/Planet_6_Atlas.png-3cb90996bfe012e5b53fbf14b02409a8.s3tc.ctex"]
+dest_files=["res://.godot/imported/Planet_6_Atlas.png-3cb90996bfe012e5b53fbf14b02409a8.s3tc.ctex", "res://.godot/imported/Planet_6_Atlas.png-3cb90996bfe012e5b53fbf14b02409a8.etc2.ctex"]
 
 [params]
 

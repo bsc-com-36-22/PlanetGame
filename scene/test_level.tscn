@@ -14,14 +14,7 @@
 
 [sub_resource type="BoxMesh" id="BoxMesh_vun6o"]
 
-[sub_resource type="Environment" id="Environment_wrak7"]
-background_mode = 1
-background_color = Color(0.043137256, 0.11764706, 0.35686275, 1)
-ambient_light_source = 2
-ambient_light_color = Color(0, 0, 0.4392157, 1)
-fog_enabled = true
-fog_light_color = Color(0.043137256, 0.11764706, 0.35686275, 1)
-fog_density = 0.002
+[sub_resource type="Environment" id="Environment_lb1dw"]
 
 [node name="Node3D" type="Node3D" unique_id=590578516]
 script = ExtResource("1_4p577")
@@ -60,7 +53,7 @@ transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.707
 [node name="HUD" parent="." unique_id=852262219 instance=ExtResource("4_q0q7k")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=430755726]
-environment = SubResource("Environment_wrak7")
+environment = SubResource("Environment_lb1dw")
 
 [node name="Rock_Large_12" parent="." unique_id=1940783345 instance=ExtResource("6_orgbn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 5, -80)

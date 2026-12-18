@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cft4nlfujuf70"
 path.s3tc="res://.godot/imported/Challenger_Challenger_Orange.png-1e2fbb6dfe01d1efb800b9ad14768cfe.s3tc.ctex"
+path.etc2="res://.godot/imported/Challenger_Challenger_Orange.png-1e2fbb6dfe01d1efb800b9ad14768cfe.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assignment Resources/Assignment Resources/Space Ships/Challenger/Challenger/glTF/Challenger_Challenger_Orange.png"
-dest_files=["res://.godot/imported/Challenger_Challenger_Orange.png-1e2fbb6dfe01d1efb800b9ad14768cfe.s3tc.ctex"]
+dest_files=["res://.godot/imported/Challenger_Challenger_Orange.png-1e2fbb6dfe01d1efb800b9ad14768cfe.s3tc.ctex", "res://.godot/imported/Challenger_Challenger_Orange.png-1e2fbb6dfe01d1efb800b9ad14768cfe.etc2.ctex"]
 
 [params]
 

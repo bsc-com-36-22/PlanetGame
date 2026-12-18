@@ -1,0 +1,473 @@
+[gd_scene format=3 uid="uid://bhu8y71l450ka"]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://Assignment Resources/Assignment Resources/UI/kenney_crosshair-pack/PNG/Glow/crosshair-000.png" id="3_crosshair"]
+[ext_resource type="Texture2D" path="res://Assignment Resources/Assignment Resources/UI/MobileControls/Sprites/Style A/Default/joystick_circle_pad_a.png" id="4_joybase"]
+[ext_resource type="Script" path="res://scripts/joystick.gd" id="5_joyscript"]
+[ext_resource type="Texture2D" path="res://Assignment Resources/Assignment Resources/UI/MobileControls/Sprites/Style A/Default/joystick_circle_nub_a.png" id="6_joyknob"]
+[ext_resource type="Texture2D" path="res://Assignment Resources/Assignment Resources/UI/KennyUIPack/UI Textures/red_button04.png" id="7_firebtn"]
+[ext_resource type="Script" path="res://scripts/touch_button.gd" id="8_touchscript"]
+[ext_resource type="Texture2D" path="res://Assignment Resources/Assignment Resources/UI/KennyUIPack/UI Textures/blue_button04.png" id="9_boostbtn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_bg"]
+bg_color = Color(0.1, 0.15, 0.2, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_fill"]
+bg_color = Color(0.1, 0.85, 0.75, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_panel"]
+bg_color = Color(0.06, 0.1, 0.18, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.75, 1, 0.65)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_complete_dialog"]
+bg_color = Color(0.05, 0.12, 0.16, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2, 0.9, 0.6, 0.85)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0.5, 0.3, 0.3)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gameover_dialog"]
+bg_color = Color(0.14, 0.05, 0.06, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.25, 0.2, 0.85)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.6, 0.1, 0.1, 0.3)
+shadow_size = 12
+
+[node name="HUD" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_hud")
+
+[node name="MarkerContainer" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HealthPanel" type="Panel" parent="."]
+offset_left = 30.0
+offset_top = 25.0
+offset_right = 380.0
+offset_bottom = 115.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_panel")
+
+[node name="ShipNameLabel" type="Label" parent="HealthPanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 12.0
+offset_right = 280.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 17
+text = "SPITFIRE MK.II"
+
+[node name="HealthBar" type="ProgressBar" parent="HealthPanel"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 42.0
+offset_right = 330.0
+offset_bottom = 66.0
+theme_override_styles/background = SubResource("StyleBoxFlat_health_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_health_fill")
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="HealthPanel"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 44.0
+offset_right = 325.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 14
+text = "HULL: 100 / 100"
+horizontal_alignment = 1
+
+[node name="ObjectivePanel" type="Panel" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 25.0
+offset_right = 260.0
+offset_bottom = 85.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_panel")
+
+[node name="ObjectiveLabel" type="Label" parent="ObjectivePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+text = "OBJECTIVE: ELIMINATE HOSTILE SHIPS [0 / 4]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimerPanel" type="Panel" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -240.0
+offset_top = 25.0
+offset_right = -30.0
+offset_bottom = 85.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud_panel")
+
+[node name="TimerLabel" type="Label" parent="TimerPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+text = "TIME: 00:00.00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Crosshair" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_crosshair")
+expand_mode = 1
+
+[node name="TouchControls" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Joystick" type="Control" parent="TouchControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = -320.0
+offset_right = 320.0
+offset_bottom = -60.0
+grow_vertical = 0
+script = ExtResource("5_joyscript")
+
+[node name="Base" type="TextureRect" parent="TouchControls/Joystick"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_joybase")
+expand_mode = 1
+
+[node name="Knob" type="TextureRect" parent="TouchControls/Joystick/Base"]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 82.0
+offset_right = 178.0
+offset_bottom = 178.0
+mouse_filter = 2
+texture = ExtResource("6_joyknob")
+expand_mode = 1
+
+[node name="SteerHint" type="Label" parent="TouchControls/Joystick"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = 8.0
+offset_right = 100.0
+offset_bottom = 31.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.4, 0.85, 1, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "TOUCH & DRAG TO STEER"
+horizontal_alignment = 1
+
+[node name="FireButton" type="TextureButton" parent="TouchControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_top = -210.0
+offset_right = -50.0
+offset_bottom = -50.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("7_firebtn")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("8_touchscript")
+action_name = "fire"
+
+[node name="FireLabel" type="Label" parent="TouchControls/FireButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -14.0
+offset_right = 40.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+text = "FIRE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BoostButton" type="TextureButton" parent="TouchControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -350.0
+offset_top = -180.0
+offset_right = -230.0
+offset_bottom = -60.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("9_boostbtn")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("8_touchscript")
+action_name = "boost"
+
+[node name="BoostLabel" type="Label" parent="TouchControls/BoostButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -14.0
+offset_right = 40.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
+text = "BOOST"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelCompleteDialog" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="LevelCompleteDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Panel" type="Panel" parent="LevelCompleteDialog"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -180.0
+offset_right = 280.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_complete_dialog")
+
+[node name="VBox" type="VBoxContainer" parent="LevelCompleteDialog/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = -30.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="LevelCompleteDialog/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.9, 0.6, 1)
+theme_override_font_sizes/font_size = 28
+text = "MISSION ACCOMPLISHED!"
+horizontal_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="LevelCompleteDialog/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Total Mission Time: 00:00.00"
+horizontal_alignment = 1
+
+[node name="EnemiesLabel" type="Label" parent="LevelCompleteDialog/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "All Sector Threats Neutralized"
+horizontal_alignment = 1
+
+[node name="HBox" type="HBoxContainer" parent="LevelCompleteDialog/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="ReplayButton" type="Button" parent="LevelCompleteDialog/Panel/VBox/HBox"]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "REPLAY MISSION"
+
+[node name="MenuButton" type="Button" parent="LevelCompleteDialog/Panel/VBox/HBox"]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "MAIN MENU"
+
+[node name="GameOverDialog" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="GameOverDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2, 0, 0, 0.75)
+
+[node name="Panel" type="Panel" parent="GameOverDialog"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -180.0
+offset_right = 280.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gameover_dialog")
+
+[node name="VBox" type="VBoxContainer" parent="GameOverDialog/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = -30.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="GameOverDialog/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.25, 0.2, 1)
+theme_override_font_sizes/font_size = 28
+text = "VESSEL DESTROYED"
+horizontal_alignment = 1
+
+[node name="SubTitle" type="Label" parent="GameOverDialog/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Your spacecraft succumbed to enemy fire."
+horizontal_alignment = 1
+
+[node name="HBox" type="HBoxContainer" parent="GameOverDialog/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="GameOverDialog/Panel/VBox/HBox"]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "RESTART LEVEL"
+
+[node name="MenuButton" type="Button" parent="GameOverDialog/Panel/VBox/HBox"]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "QUIT TO MENU"

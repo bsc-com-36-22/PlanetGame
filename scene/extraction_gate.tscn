@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cx62v8k02o5p1"]
+
+[ext_resource type="Script" path="res://scripts/extraction_gate.gd" id="1_gate"]
+[ext_resource type="PackedScene" path="res://Assignment Resources/Assignment Resources/Environment/Environment/Environment/GLTF/Connector.gltf" id="2_structure"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gate"]
+radius = 16.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_portal"]
+shading_mode = 0
+albedo_color = Color(0.2, 0.9, 1, 0.85)
+
+[sub_resource type="TorusMesh" id="TorusMesh_ring"]
+material = SubResource("StandardMaterial3D_portal")
+inner_radius = 8.0
+outer_radius = 10.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_energy"]
+shading_mode = 0
+albedo_color = Color(0.3, 1, 0.8, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_particle"]
+material = SubResource("StandardMaterial3D_energy")
+size = Vector3(0.3, 0.3, 0.3)
+
+[node name="ExtractionGate" type="Node3D" groups=["extraction_gate"]]
+script = ExtResource("1_gate")
+
+[node name="Structure" parent="." instance=ExtResource("2_structure")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+
+[node name="PortalRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("TorusMesh_ring")
+
+[node name="TriggerArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerArea"]
+shape = SubResource("SphereShape3D_gate")
+
+[node name="EnergyParticles" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 40
+lifetime = 1.2
+mesh = SubResource("BoxMesh_particle")
+emission_shape = 2
+emission_sphere_radius = 8.0
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 8.0
+
+[node name="GateLight" type="OmniLight3D" parent="."]
+light_color = Color(0.2, 0.9, 1, 1)
+light_energy = 5.0
+omni_range = 35.0

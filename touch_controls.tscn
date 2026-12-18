@@ -1,54 +1,124 @@
 [gd_scene format=3 uid="uid://cjrdeehwpqndj"]
 
-[ext_resource type="Texture2D" uid="uid://de7jos70mwc8e" path="res://Assignment Resources/Assignment Resources/UI/KennyUIPack/UI Textures/grey_tickGrey.png" id="1_1gcqp"]
-[ext_resource type="Script" uid="uid://25r7n0357sel" path="res://scripts/joystick.gd" id="2_ojhyh"]
-[ext_resource type="Texture2D" uid="uid://iidjgk2jwd5k" path="res://Assignment Resources/Assignment Resources/UI/KennyUIPack/UI Textures/grey_tickWhite.png" id="2_qaoo7"]
-[ext_resource type="Texture2D" uid="uid://pxl6eihde6i2" path="res://Assignment Resources/Assignment Resources/UI/KennyUIPack/UI Textures/red_button04.png" id="3_ep0mg"]
-[ext_resource type="Script" uid="uid://b217wvuj7asqp" path="res://fire_button.gd" id="5_qpxdh"]
+[ext_resource type="Texture2D" path="res://Assignment Resources/Assignment Resources/UI/MobileControls/Sprites/Style A/Default/joystick_circle_pad_a.png" id="1_joybase"]
+[ext_resource type="Script" path="res://scripts/joystick.gd" id="2_joyscript"]
+[ext_resource type="Texture2D" path="res://Assignment Resources/Assignment Resources/UI/MobileControls/Sprites/Style A/Default/joystick_circle_nub_a.png" id="3_joyknob"]
+[ext_resource type="Texture2D" path="res://Assignment Resources/Assignment Resources/UI/KennyUIPack/UI Textures/red_button04.png" id="4_firebtn"]
+[ext_resource type="Script" path="res://scripts/touch_button.gd" id="5_touchscript"]
+[ext_resource type="Texture2D" path="res://Assignment Resources/Assignment Resources/UI/KennyUIPack/UI Textures/blue_button04.png" id="6_boostbtn"]
 
-[node name="TouchControls" type="Control" unique_id=2088277839]
+[node name="TouchControls" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
-[node name="JoystickBase" type="TextureRect" parent="." unique_id=1816470354]
-custom_minimum_size = Vector2(300, 300)
+[node name="Joystick" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -300.0
-offset_right = 300.0
+offset_left = 60.0
+offset_top = -320.0
+offset_right = 320.0
+offset_bottom = -60.0
 grow_vertical = 0
-offset_transform_enabled = true
-texture = ExtResource("1_1gcqp")
-expand_mode = 1
-script = ExtResource("2_ojhyh")
+script = ExtResource("2_joyscript")
 
-[node name="JoystickKnob" type="TextureRect" parent="JoystickBase" unique_id=1214917942]
+[node name="Base" type="TextureRect" parent="Joystick"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_joybase")
+expand_mode = 1
+
+[node name="Knob" type="TextureRect" parent="Joystick/Base"]
 layout_mode = 0
-offset_left = 90.0
-offset_top = 90.0
-offset_right = 210.0
-offset_bottom = 210.0
-texture = ExtResource("2_qaoo7")
+offset_left = 82.0
+offset_top = 82.0
+offset_right = 178.0
+offset_bottom = 178.0
+mouse_filter = 2
+texture = ExtResource("3_joyknob")
 expand_mode = 1
 
-[node name="FireButton" type="TextureButton" parent="." unique_id=602165689]
+[node name="FireButton" type="TextureButton" parent="."]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -200.0
-offset_top = -200.0
+offset_left = -210.0
+offset_top = -210.0
+offset_right = -50.0
+offset_bottom = -50.0
 grow_horizontal = 0
 grow_vertical = 0
-texture_normal = ExtResource("3_ep0mg")
+texture_normal = ExtResource("4_firebtn")
 ignore_texture_size = true
 stretch_mode = 0
-script = ExtResource("5_qpxdh")
+script = ExtResource("5_touchscript")
+action_name = "fire"
+
+[node name="FireLabel" type="Label" parent="FireButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -14.0
+offset_right = 40.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "FIRE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BoostButton" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -350.0
+offset_top = -180.0
+offset_right = -230.0
+offset_bottom = -60.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("6_boostbtn")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("5_touchscript")
+action_name = "boost"
+
+[node name="BoostLabel" type="Label" parent="BoostButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -14.0
+offset_right = 40.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 18
+text = "BOOST"
+horizontal_alignment = 1
+vertical_alignment = 1

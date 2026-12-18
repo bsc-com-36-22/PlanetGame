@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://chfv8fo6djgs8"
 path.s3tc="res://.godot/imported/Tree_Swirl_1_Atlas.png-b61b09c40d7b89d1e8f470a2b0a8a0bc.s3tc.ctex"
+path.etc2="res://.godot/imported/Tree_Swirl_1_Atlas.png-b61b09c40d7b89d1e8f470a2b0a8a0bc.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assignment Resources/Assignment Resources/Environment/Environment/Environment/GLTF/Tree_Swirl_1_Atlas.png"
-dest_files=["res://.godot/imported/Tree_Swirl_1_Atlas.png-b61b09c40d7b89d1e8f470a2b0a8a0bc.s3tc.ctex"]
+dest_files=["res://.godot/imported/Tree_Swirl_1_Atlas.png-b61b09c40d7b89d1e8f470a2b0a8a0bc.s3tc.ctex", "res://.godot/imported/Tree_Swirl_1_Atlas.png-b61b09c40d7b89d1e8f470a2b0a8a0bc.etc2.ctex"]
 
 [params]
 

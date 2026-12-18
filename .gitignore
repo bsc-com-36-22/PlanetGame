@@ -6,3 +6,8 @@
 .export/
 *.tmp
 *.bak
+*.apk
+*.idsig
+export_presets.cfg
+godot-steering-ai-framework-master/
+waib/

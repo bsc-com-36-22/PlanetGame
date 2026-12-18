@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1fqyia3qk6ks"
 path.s3tc="res://.godot/imported/SolarPanel_Structure_Atlas.png-6d682e0b69b6df2e55934fdbe233a172.s3tc.ctex"
+path.etc2="res://.godot/imported/SolarPanel_Structure_Atlas.png-6d682e0b69b6df2e55934fdbe233a172.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assignment Resources/Assignment Resources/Environment/Environment/Environment/GLTF/SolarPanel_Structure_Atlas.png"
-dest_files=["res://.godot/imported/SolarPanel_Structure_Atlas.png-6d682e0b69b6df2e55934fdbe233a172.s3tc.ctex"]
+dest_files=["res://.godot/imported/SolarPanel_Structure_Atlas.png-6d682e0b69b6df2e55934fdbe233a172.s3tc.ctex", "res://.godot/imported/SolarPanel_Structure_Atlas.png-6d682e0b69b6df2e55934fdbe233a172.etc2.ctex"]
 
 [params]
 

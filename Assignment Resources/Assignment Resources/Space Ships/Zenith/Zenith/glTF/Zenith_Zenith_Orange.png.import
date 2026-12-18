@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cwamoon3yaghx"
 path.s3tc="res://.godot/imported/Zenith_Zenith_Orange.png-ee2fd7121b2d7dbd78a079c5b0bf25e5.s3tc.ctex"
+path.etc2="res://.godot/imported/Zenith_Zenith_Orange.png-ee2fd7121b2d7dbd78a079c5b0bf25e5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Assignment Resources/Assignment Resources/Space Ships/Zenith/Zenith/glTF/Zenith_Zenith_Orange.png"
-dest_files=["res://.godot/imported/Zenith_Zenith_Orange.png-ee2fd7121b2d7dbd78a079c5b0bf25e5.s3tc.ctex"]
+dest_files=["res://.godot/imported/Zenith_Zenith_Orange.png-ee2fd7121b2d7dbd78a079c5b0bf25e5.s3tc.ctex", "res://.godot/imported/Zenith_Zenith_Orange.png-ee2fd7121b2d7dbd78a079c5b0bf25e5.etc2.ctex"]
 
 [params]
 

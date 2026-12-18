@@ -22,4 +22,4 @@ func _on_continue_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().paused = false
-	get_tree().quit()  # Temporary: later this goes to the main menu.
+	get_tree().quit() 
